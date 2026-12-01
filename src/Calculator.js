@@ -61,6 +61,12 @@ const Calculator = () => {
   };
 
   const performOperation = (nextOperator) => {
+    // Pressing another operator before typing the next number only changes the operator
+    if (waiting && operator && nextOperator !== '=') {
+      setOperator(nextOperator);
+      return;
+    }
+
     const inputValue = parseFloat(currValue);
 
     if (prevValue == null) {
